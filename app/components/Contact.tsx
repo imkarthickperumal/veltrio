@@ -106,8 +106,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-sm font-bold text-[#1a1a2e] mb-1">Email</div>
-                  <a href="mailto:hello@veltrio.in" className="text-slate-500 text-sm hover:text-[#1a56ff] transition-colors">
-                    hello@veltrio.in
+                  <a href="mailto:veltrioofficial@gmail.com" className="text-slate-500 text-sm hover:text-[#1a56ff] transition-colors">
+                    veltrioofficial@gmail.com
                   </a>
                 </div>
               </div>
