@@ -83,7 +83,7 @@ export default function Hero() {
           <div className="hero-item flex flex-col sm:flex-row items-center justify-center gap-4 mb-20 w-full sm:w-auto z-10">
             <button
               onClick={() => scrollTo('contact')}
-              className="px-8 py-3.5 bg-[#2979D1] text-white rounded-full text-base font-semibold hover:bg-[#1f5bb0] transition-all flex items-center gap-2 w-full sm:w-auto justify-center shadow-lg shadow-[#2979D1]/20"
+              className="px-8 py-3.5 bg-[#2979D1] text-white rounded-full text-lg font-bold hover:bg-[#1f5bb0] transition-all flex items-center gap-2 w-full sm:w-auto justify-center shadow-lg shadow-[#2979D1]/20"
             >
               <Phone size={18} />
               Book a Free Call

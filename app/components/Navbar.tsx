@@ -127,7 +127,7 @@ export default function Navbar() {
               href="https://wa.me/919342226934?text=Hi%20Veltrio%2C%20I%27d%20like%20to%20start%20a%20project"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-3 bg-[#0B1120] text-white rounded-full text-[15px] font-bold hover:bg-[#1f2937] transition-all shadow-md shadow-black/10 tracking-wide"
+              className="px-7 py-3 bg-gradient-to-r from-[#2979D1] via-[#7D3EC1] to-[#DB519A] text-white rounded-full text-[15px] font-bold hover:shadow-lg hover:shadow-[#7D3EC1]/30 hover:-translate-y-0.5 transition-all duration-300 tracking-wide"
             >
               Start a Project
             </a>
@@ -182,7 +182,7 @@ export default function Navbar() {
                 </button>
               )
             ))}
-            <a href="https://wa.me/919342226934?text=Hi%20Veltrio%2C%20I%27d%20like%20to%20start%20a%20project" target="_blank" rel="noopener noreferrer" className="block w-full mt-3 py-3 bg-[#2979D1] text-white rounded-full text-sm font-semibold text-center hover:bg-[#1f5bb0]">
+            <a href="https://wa.me/919342226934?text=Hi%20Veltrio%2C%20I%27d%20like%20to%20start%20a%20project" target="_blank" rel="noopener noreferrer" className="block w-full mt-3 py-3 bg-gradient-to-r from-[#2979D1] via-[#7D3EC1] to-[#DB519A] text-white rounded-full text-sm font-semibold text-center hover:shadow-lg hover:shadow-[#7D3EC1]/30 transition-all duration-300">
               Start a Project
             </a>
           </div>

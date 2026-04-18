@@ -33,7 +33,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    
+
     const form = e.currentTarget
     const name = (form.elements.namedItem('name') as HTMLInputElement).value
     const email = (form.elements.namedItem('email') as HTMLInputElement).value
@@ -49,7 +49,7 @@ export default function Contact() {
     await new Promise(r => setTimeout(r, 600))
     setLoading(false)
     setSubmitted(true)
-    
+
     window.open(`https://wa.me/919342226934?text=${text}`, '_blank')
   }
 
@@ -82,8 +82,8 @@ export default function Contact() {
                   <MapPin size={18} className="text-[#F97316]" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[#1a1a2e] mb-1">Address</div>
-                  <div className="text-slate-500 text-sm leading-relaxed">
+                  <div className="text-lg font-bold text-[#1a1a2e] mb-1">Address</div>
+                  <div className="text-slate-500 text-lg leading-relaxed">
                     Narayanapura, Udaya Nagar, Dooravani Nagar,<br />
                     Bengaluru, Karnataka 560016
                   </div>
@@ -94,8 +94,8 @@ export default function Contact() {
                   <Phone size={18} className="text-[#22C55E]" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[#1a1a2e] mb-1">Phone</div>
-                  <a href="tel:+919342226934" className="text-slate-500 text-sm hover:text-[#F97316] transition-colors">
+                  <div className="text-lg font-bold text-[#1a1a2e] mb-1">Phone</div>
+                  <a href="tel:+919342226934" className="text-slate-500 text-lg hover:text-[#F97316] transition-colors">
                     +91 93422 26934
                   </a>
                 </div>
@@ -105,8 +105,8 @@ export default function Contact() {
                   <Mail size={18} className="text-[#1a56ff]" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[#1a1a2e] mb-1">Email</div>
-                  <a href="mailto:veltrioofficial@gmail.com" className="text-slate-500 text-sm hover:text-[#1a56ff] transition-colors">
+                  <div className="text-lg font-bold text-[#1a1a2e] mb-1">Email</div>
+                  <a href="mailto:veltrioofficial@gmail.com" className="text-slate-500 text-lg hover:text-[#1a56ff] transition-colors">
                     veltrioofficial@gmail.com
                   </a>
                 </div>
@@ -135,18 +135,18 @@ export default function Contact() {
                 <h3 className="text-2xl font-bold text-[#1a1a2e] mb-1 font-display">Send a Message</h3>
                 <p className="text-slate-500 text-sm">Fill out the form below and we will get back to you.</p>
               </div>
-              
+
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
                   <label className="text-[13px] font-bold text-slate-700 uppercase tracking-wide">Your Name</label>
-                  <input type="text" name="name" required placeholder="John Doe" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#2979D1]/20 focus:border-[#2979D1] transition-all outline-none" />
+                  <input type="text" name="name" required placeholder="Veltrio" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#2979D1]/20 focus:border-[#2979D1] transition-all outline-none" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-[13px] font-bold text-slate-700 uppercase tracking-wide">Email Address</label>
-                  <input type="email" name="email" required placeholder="john@company.com" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#2979D1]/20 focus:border-[#2979D1] transition-all outline-none" />
+                  <input type="email" name="email" required placeholder="veltrio@company.com" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#2979D1]/20 focus:border-[#2979D1] transition-all outline-none" />
                 </div>
               </div>
-              
+
               <div className="space-y-1.5">
                 <label className="text-[13px] font-bold text-slate-700 uppercase tracking-wide">Services Needed</label>
                 <div className="relative">

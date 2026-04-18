@@ -82,6 +82,14 @@ body {
   animation: gradientFlow 4s linear infinite;
 }
 
+/* Animated Gradient background for buttons */
+.animated-bg-gradient {
+  background: linear-gradient(to right, var(--color-primary), var(--color-purple), var(--color-magenta), var(--color-cyan), var(--color-primary));
+  background-size: 200% auto;
+  animation: gradientFlow 4s linear infinite;
+}
+
+
 @keyframes gradientFlow {
   to {
     background-position: 200% center;

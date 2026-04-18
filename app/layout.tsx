@@ -12,6 +12,9 @@ export const metadata: Metadata = {
       "We build digital experiences that drive growth. Web, Mobile, AI & Cloud solutions tailored for modern businesses.",
     type: "website",
   },
+  icons: {
+    icon: "/icon.png",
+  },
 };
 
 export default function RootLayout({

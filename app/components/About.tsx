@@ -16,10 +16,10 @@ const highlights = [
 
 
 const checkpoints = [
-  'Dedicated project manager',
-  'On-time delivery guarantee',
-  '6-month post-launch support',
-  'Full source code ownership',
+  'High-velocity execution',
+  'Data-driven creative design',
+  'Next-gen tech stack',
+  'Obsessive attention to detail',
 ]
 
 export default function About() {
@@ -51,18 +51,18 @@ export default function About() {
           <div ref={textRef}>
             <span className="section-label">About Us</span>
             <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1a1a2e] mb-5 leading-tight">
-              Crafting the Future,{' '}
-              <span className="gradient-text">One Pixel</span> at a Time
+              Breaking Rules,{' '}
+              <span className="gradient-text">Building Icons</span>
             </h2>
             <p className="text-slate-500 text-base leading-relaxed mb-6">
-              We are a digital-first agency focused on building scalable and high-performance
-              solutions for startups and enterprises. Our team of designers, developers, and
-              strategists are united by a single mission: deliver digital products that make
-              a measurable impact.
+              Veltrio is a powerhouse of digital innovation,
+              where bold ideas meet fearless execution. We specialize in transforming ambitious
+              concepts into high-velocity digital products that dominate the market and
+              leave a lasting mark.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed mb-8">
-              From rapid MVP launches to complex enterprise platforms, we've helped businesses
-              across industries grow their digital presence and drive real results.
+              Whether it's a disruptive MVP or a global-scale platform, we combine
+              raw creativity with technical precision to build the future of the web.
             </p>
 
             {/* Checkpoints */}
