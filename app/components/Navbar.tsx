@@ -13,6 +13,7 @@ const navLinks = [
   { 
     label: 'Products', 
     dropdown: [
+      { label: 'FactoryOS', href: 'https://factory-1-9u9h.onrender.com/' },
       { label: 'TN TRB', href: 'https://www.adhiyanacademy.in/' }
     ] 
   },
