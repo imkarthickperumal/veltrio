@@ -67,7 +67,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-5 py-7">
             {/* Left text */}
             <p className="text-sm text-gray-600 text-center sm:text-left">
-              Designed by <span className="font-bold text-gray-800">Veltrio</span>
+              Designed & developed by <span className="font-bold text-gray-800">Veltrio</span>
             </p>
 
             {/* Center — Social Icons */}

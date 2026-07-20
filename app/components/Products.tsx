@@ -25,12 +25,12 @@ import {
 gsap.registerPlugin(ScrollTrigger)
 
 const factoryFeatures = [
-  { icon: BarChart3, label: 'Live Dashboard' },
-  { icon: Clock, label: 'Downtime Logging' },
-  { icon: Wrench, label: 'Preventive Maintenance' },
-  { icon: ClipboardList, label: 'Task Management' },
-  { icon: Bell, label: 'Email Alerts' },
-  { icon: FileText, label: 'PDF & Excel Reports' },
+  { icon: LayoutDashboard, label: 'CMMS' },
+  { icon: Wrench, label: 'Corrective Maintenance' },
+  { icon: ClipboardList, label: 'Work Order' },
+  { icon: Clock, label: 'Maintenance Scheduling' },
+  { icon: FileText, label: 'Reports' },
+  { icon: Factory, label: 'Asset management' },
 ]
 
 const eduFeatures = [
@@ -126,7 +126,7 @@ export default function Products() {
     <section
       id="products"
       ref={sectionRef}
-      className="py-24 md:py-32 bg-white relative overflow-hidden"
+      className="pt-8 pb-14 md:pt-12 md:pb-20 bg-white relative overflow-hidden"
     >
       {/* Background decorations */}
       <div
@@ -153,7 +153,7 @@ export default function Products() {
 
       <div className="max-w-7xl mx-auto px-6">
         {/* Section header */}
-        <div ref={headRef} className="text-center mb-16 md:mb-20">
+        <div ref={headRef} className="text-center mb-8 md:mb-10">
           <span className="section-label">Our Products</span>
           <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1a1a2e] mb-4">
             Built by Veltrio, Trusted by
@@ -167,7 +167,7 @@ export default function Products() {
 
         {/* Product Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {/* FactoryOS Card */}
+          {/* MaintOrbit Card */}
           <div
             ref={card1Ref}
             className="group relative rounded-3xl border border-slate-100 bg-gradient-to-br from-white via-white to-blue-50/50 p-8 md:p-10 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1"
@@ -184,28 +184,28 @@ export default function Products() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-2xl font-bold text-[#1a1a2e] font-display">
-                      FactoryOS
+                      MaintOrbit
                     </h3>
                     <span className="px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-[11px] font-bold uppercase tracking-wider">
                       Live
                     </span>
                   </div>
                   <p className="text-sm text-slate-400 font-medium mt-0.5">
-                    Factory Management Platform
+                    Factory Maintenance Platform
                   </p>
                 </div>
               </div>
 
               {/* Description */}
               <h4 className="text-xl md:text-2xl font-bold text-[#1a1a2e] leading-snug mb-4">
-                Stop managing your factory
+                One Platform.
                 <br />
-                <span className="text-[#2979D1]">with spreadsheets</span>
+                Complete Maintenance
+                <br />
+                <span className="text-[#2979D1]">Operations.</span>
               </h4>
               <p className="text-slate-500 text-[15px] leading-relaxed mb-8">
-                FactoryOS gives your team a single place to track machines, log
-                downtime, schedule maintenance, assign tasks, and get instant
-                alerts — so nothing falls through the cracks.
+                Manage assets, work orders, inspections, and preventive maintenance from one system. MaintOrbit gives your maintenance team a single place to plan, assign, and track every job — across every asset and site.
               </p>
 
               {/* Feature badges */}
@@ -229,12 +229,12 @@ export default function Products() {
 
               {/* CTA */}
               <a
-                href="https://factory-1-9u9h.onrender.com/"
+                href="https://maintorbit.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#2979D1] to-[#38B2EA] text-white text-sm font-bold hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 transition-all duration-300"
               >
-                Explore FactoryOS
+                Explore MaintOrbit
                 <ExternalLink size={15} />
               </a>
             </div>

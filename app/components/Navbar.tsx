@@ -13,7 +13,7 @@ const navLinks = [
   { 
     label: 'Products', 
     dropdown: [
-      { label: 'FactoryOS', href: 'https://factory-1-9u9h.onrender.com/' },
+      { label: 'MaintOrbit', href: 'https://maintorbit.com/' },
       { label: 'TN TRB', href: 'https://www.adhiyanacademy.in/' }
     ] 
   },
@@ -37,7 +37,7 @@ export default function Navbar() {
     )
 
     const handleScroll = () => {
-      setScrolled(window.scrollY > 60)
+      setScrolled(window.scrollY > 120)
       const sections = navLinks
         .filter((l) => l.href)
         .map((l) => l.href!.replace('#', ''))
@@ -76,7 +76,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 w-full flex items-center justify-between gap-8">
           {/* Logo */}
           <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo('#home') }} className="flex items-center shrink-0 w-48 sm:w-64 lg:w-[340px] h-14 sm:h-16 relative">
-            <img src="/logo.png" alt="Veltrio" className="absolute inset-0 w-full h-full object-contain object-left" style={{ transform: 'scale(2.6)', transformOrigin: 'left center' }} />
+            <img src="/logo.png" alt="MaintOrbit" className="absolute inset-0 w-full h-full object-contain object-left" style={{ transform: 'scale(2.6)', transformOrigin: 'left center' }} />
           </a>
 
           {/* Desktop Nav & Right side combined */}
@@ -86,7 +86,9 @@ export default function Navbar() {
                 <li key={link.label} className={link.dropdown ? "relative group" : ""}>
                   {link.dropdown ? (
                     <>
-                      <button className="flex items-center gap-1 relative text-[15px] font-medium transition-colors duration-200 cursor-pointer tracking-tight text-slate-600 hover:text-[#0B1120]">
+                      <button className={`flex items-center gap-1 relative text-[15px] font-medium transition-colors duration-200 cursor-pointer tracking-tight ${
+                          scrolled ? 'text-slate-600 hover:text-[#0B1120]' : 'text-white/90 hover:text-white'
+                        }`}>
                         {link.label}
                         <ChevronRight size={14} className="rotate-90 opacity-70 group-hover:rotate-[-90deg] transition-transform duration-200" />
                       </button>
@@ -110,7 +112,9 @@ export default function Navbar() {
                     <button
                       onClick={() => link.href && scrollTo(link.href)}
                       className={`relative text-[15px] font-medium transition-colors duration-200 cursor-pointer tracking-tight ${
-                        activeSection === (link.href || '').replace('#', '') ? 'text-[#0B1120] font-semibold' : 'text-slate-600 hover:text-[#0B1120]'
+                        activeSection === (link.href || '').replace('#', '')
+                          ? (scrolled ? 'text-[#0B1120] font-semibold' : 'text-white font-semibold')
+                          : (scrolled ? 'text-slate-600 hover:text-[#0B1120]' : 'text-white/80 hover:text-white')
                       }`}
                     >
                       {link.label}
@@ -136,7 +140,9 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden p-2 text-[#1a1a2e] hover:text-[#2979D1] transition-colors relative z-50"
+            className={`md:hidden p-2 transition-colors relative z-50 ${
+              scrolled ? 'text-[#1a1a2e] hover:text-[#2979D1]' : 'text-white hover:text-white/70'
+            }`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
