@@ -4,9 +4,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Veltrio – Digital Agency | Best Software Company & CMMS Solutions",
   description:
-    "Veltrio is a premium digital-first agency building scalable web, mobile, AI, and cloud solutions. Creators of MaintOrbit (Best CMMS & Factory Maintenance Software) and Edutech apps.",
+    "Veltrio is a premium digital-first agency building scalable web, mobile, AI, and cloud solutions. Creators of MaintOrbit (Best CMMS & Factory Maintenance Software).",
   keywords: [
-    "best cmms software tamilnadu", "best cmms software india", "factory maintenance software", "edutech app", 
+    "best cmms software tamilnadu", "best cmms software india", "factory maintenance software", 
     "best software company", "mobile web", "dharmapuri best software company", "mobile app development company", 
     "custom website and web development company", "salem", "hosur", "krishnagiri software company", 
     "mobile development", "web development", "cloud solutions", "digital marketing", "AI integration", 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Veltrio – Digital Agency & Software Solutions",
     description:
-      "We build digital experiences that drive growth. Web, Mobile, AI, Cloud solutions, Factory Maintenance (CMMS), and EduTech tailored for modern businesses.",
+      "We build digital experiences that drive growth. Web, Mobile, AI, Cloud solutions, and Factory Maintenance (CMMS) tailored for modern businesses.",
     url: "https://veltrio.in",
     siteName: "Veltrio",
     images: [
@@ -55,8 +55,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased">
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <body
+        className="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

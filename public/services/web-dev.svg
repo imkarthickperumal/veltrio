@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <linearGradient id="wBase" x1="20" y1="30" x2="160" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38B2EA"/>
+      <stop offset="50%" stop-color="#2979D1"/>
+      <stop offset="100%" stop-color="#7D3EC1"/>
+    </linearGradient>
+    <linearGradient id="wGlass" x1="35" y1="35" x2="145" y2="135" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#EEF5FF" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="wShadow" x="0" y="0" width="180" height="180" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#2979D1" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <!-- Soft 3D Floor Shadow -->
+  <ellipse cx="90" cy="156" rx="52" ry="10" fill="#2979D1" fill-opacity="0.16"/>
+  <!-- 3D Back Extrusion Layer -->
+  <rect x="26" y="42" width="128" height="96" rx="22" fill="#1E3A8A" fill-opacity="0.25"/>
+  <!-- Main 3D Browser Slab -->
+  <g filter="url(#wShadow)">
+    <rect x="24" y="34" width="132" height="98" rx="22" fill="url(#wBase)"/>
+    <!-- Glossy Top Highlight -->
+    <path d="M46 36H134C144 36 152 44 152 54V58H28V54C28 44 36 36 46 36Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  </g>
+  <!-- Floating Frosted Code Card -->
+  <rect x="38" y="54" width="104" height="64" rx="14" fill="url(#wGlass)" stroke="#FFFFFF" stroke-width="1.5"/>
+  <!-- 3D Code Brackets -->
+  <path d="M70 76L56 86L70 96" stroke="#2979D1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 76L124 86L110 96" stroke="#DB519A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M95 72L85 100" stroke="#7D3EC1" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Floating 3D Badge Dot -->
+  <circle cx="142" cy="40" r="12" fill="#DB519A" stroke="#FFFFFF" stroke-width="3"/>
+</svg>

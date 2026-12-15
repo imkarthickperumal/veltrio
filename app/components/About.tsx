@@ -8,9 +8,9 @@ import { Lightbulb, TrendingUp, Users, CheckCircle } from 'lucide-react'
 gsap.registerPlugin(ScrollTrigger)
 
 const highlights = [
-  { icon: Lightbulb, title: 'Innovation Driven', description: 'We stay ahead of industry trends, constantly exploring new technologies and methodologies.', color: '#F97316' },
-  { icon: TrendingUp, title: 'Scalable Solutions', description: 'Every product we build is architected to scale — from 100 to 10 million users without friction.', color: '#1a56ff' },
-  { icon: Users, title: 'Client-Focused', description: 'Transparent processes, weekly updates, and genuine partnerships — not just vendor relationships.', color: '#22C55E' },
+  { icon: Lightbulb, title: 'Innovation Driven', description: 'We stay ahead of industry trends, constantly exploring new technologies and methodologies.', color: '#7D3EC1' },
+  { icon: TrendingUp, title: 'Scalable Solutions', description: 'Every product we build is architected to scale — from 100 to 10 million users without friction.', color: '#2979D1' },
+  { icon: Users, title: 'Client-Focused', description: 'Transparent processes, weekly updates, and genuine partnerships — not just vendor relationships.', color: '#DB519A' },
 ]
 
 
@@ -35,22 +35,24 @@ export default function About() {
         { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: textRef.current, start: 'top 80%' } }
       )
       gsap.fromTo(
-        rightRef.current,
-        { opacity: 0, x: 50 },
-        { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out', delay: 0.1, scrollTrigger: { trigger: rightRef.current, start: 'top 80%' } }
+        rightRef.current?.querySelectorAll('.about-item') ?? [],
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.75, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: rightRef.current, start: 'top 80%' } }
       )
     }, sectionRef)
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="about" ref={sectionRef} className="py-24 bg-[#F8F9FC] relative overflow-hidden">
+    <section id="about" ref={sectionRef} className="py-24 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #F5F8FF 0%, #EEF3FF 100%)' }}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left */}
           <div ref={textRef}>
-            <span className="section-label">About Us</span>
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1a1a2e] mb-5 leading-tight">
+            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-blue-100 text-[#2563EB] text-xs font-bold uppercase tracking-widest mb-4 shadow-xs">
+              About Us
+            </div>
+            <h2 className="font-display font-bold text-4xl md:text-5xl text-[#0F172A] mb-5 leading-tight tracking-tight">
               Breaking Rules,{' '}
               <span className="gradient-text">Building Icons</span>
             </h2>
@@ -68,8 +70,8 @@ export default function About() {
             {/* Checkpoints */}
             <ul className="space-y-3 mb-10">
               {checkpoints.map(pt => (
-                <li key={pt} className="flex items-center gap-3 text-sm font-medium text-[#1a1a2e]">
-                  <CheckCircle size={17} className="text-[#22C55E] shrink-0" />
+                <li key={pt} className="flex items-center gap-3 text-sm font-medium text-[#0F172A]">
+                  <CheckCircle size={17} className="text-[#2563EB] shrink-0" />
                   {pt}
                 </li>
               ))}
@@ -83,7 +85,7 @@ export default function About() {
             {highlights.map((h) => (
               <div
                 key={h.title}
-                className="card p-6 flex items-start gap-5 group"
+                className="about-item card p-6 flex items-start gap-5 group"
               >
                 <div
                   className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
@@ -92,7 +94,7 @@ export default function About() {
                   <h.icon size={22} style={{ color: h.color }} />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#1a1a2e] mb-1">{h.title}</h3>
+                  <h3 className="text-base font-bold text-[#0F172A] mb-1">{h.title}</h3>
                   <p className="text-slate-500 text-sm leading-relaxed">{h.description}</p>
                 </div>
               </div>
@@ -100,16 +102,16 @@ export default function About() {
 
             {/* Quote card */}
             <div
-              className="rounded-2xl p-6 relative overflow-hidden"
-              style={{ background: 'linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 100%)', border: '1.5px solid #FCD34D50' }}
+              className="about-item rounded-3xl p-6 relative overflow-hidden"
+              style={{ background: 'linear-gradient(135deg, #EEF3FF 0%, #E0E7FF 100%)', border: '1.5px solid rgba(99, 102, 241, 0.25)' }}
             >
-              <div className="absolute top-3 left-4 text-6xl text-[#F97316] opacity-20 font-serif leading-none select-none">"</div>
-              <p className="text-[#1a1a2e] font-semibold text-base leading-relaxed relative z-10 pt-3">
-                We don't just build products — we build partnerships that last and solutions that scale.
+              <div className="absolute top-3 left-4 text-6xl text-[#2563EB] opacity-20 font-serif leading-none select-none">&ldquo;</div>
+              <p className="text-[#0F172A] font-semibold text-base leading-relaxed relative z-10 pt-3">
+                We don&apos;t just build products — we build partnerships that last and solutions that scale.
               </p>
               <div className="mt-3 relative z-10">
-                <span className="text-sm font-bold text-[#F97316]">Veltrio Team</span>
-                <span className="text-slate-400 text-sm"> · Digital Agency</span>
+                <span className="text-sm font-bold text-[#2563EB]">Veltrio Team</span>
+                <span className="text-slate-500 text-sm"> · Digital Agency</span>
               </div>
             </div>
           </div>

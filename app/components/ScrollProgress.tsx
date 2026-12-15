@@ -71,7 +71,7 @@ export default function ScrollProgress() {
         <div
           ref={barRef}
           className="h-full transition-none"
-          style={{ background: 'linear-gradient(90deg, #F97316, #FCD34D, #1a56ff)', width: '0%' }}
+          style={{ background: 'linear-gradient(90deg, #38B2EA, #2979D1, #7D3EC1, #DB519A)', width: '0%' }}
         />
       </div>
 
@@ -79,13 +79,13 @@ export default function ScrollProgress() {
       <div
         ref={cursorRef}
         id="custom-cursor"
-        className="hidden md:block fixed w-3 h-3 rounded-full bg-[#F97316] pointer-events-none z-[10000] mix-blend-multiply"
+        className="hidden md:block fixed w-3 h-3 rounded-full bg-[#7D3EC1] pointer-events-none z-[10000] mix-blend-multiply"
         style={{ transform: 'translate(-100vw, -100vh)' }}
       />
       <div
         ref={ringRef}
         id="cursor-ring"
-        className="hidden md:block fixed w-9 h-9 rounded-full border border-[#F97316]/40 pointer-events-none z-[9999]"
+        className="hidden md:block fixed w-9 h-9 rounded-full border border-[#2979D1]/40 pointer-events-none z-[9999]"
         style={{ transform: 'translate(-100vw, -100vh)' }}
       />
     </>

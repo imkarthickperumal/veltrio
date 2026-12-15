@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import ClientLogos from './components/ClientLogos'
 import Products from './components/Products'
 import Services from './components/Services'
 import Process from './components/Process'
@@ -15,6 +16,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <ClientLogos />
         <Products />
         <Services />
         <Process />

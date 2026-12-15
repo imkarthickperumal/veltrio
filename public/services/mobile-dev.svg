@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <linearGradient id="mBody" x1="48" y1="20" x2="132" y2="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2979D1"/>
+      <stop offset="55%" stop-color="#7D3EC1"/>
+      <stop offset="100%" stop-color="#DB519A"/>
+    </linearGradient>
+    <linearGradient id="mScreen" x1="60" y1="32" x2="120" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF3FF"/>
+    </linearGradient>
+    <filter id="mShadow" x="0" y="0" width="180" height="180" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#7D3EC1" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <ellipse cx="90" cy="160" rx="44" ry="9" fill="#7D3EC1" fill-opacity="0.18"/>
+  <!-- 3D Phone Depth -->
+  <rect x="52" y="26" width="80" height="128" rx="22" fill="#4C1D95" fill-opacity="0.3"/>
+  <g filter="url(#mShadow)">
+    <rect x="48" y="20" width="80" height="128" rx="22" fill="url(#mBody)"/>
+    <rect x="55" y="27" width="66" height="114" rx="16" fill="url(#mScreen)"/>
+  </g>
+  <rect x="76" y="32" width="24" height="4" rx="2" fill="#CBD5E1"/>
+  <!-- 3D Floating App Card -->
+  <rect x="64" y="48" width="76" height="40" rx="12" fill="url(#mBody)" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="74" y="60" width="32" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="74" y="71" width="48" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.5"/>
+  <!-- 3D Notification Pill -->
+  <rect x="36" y="96" width="72" height="30" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="52" cy="111" r="7" fill="#38B2EA"/>
+  <rect x="65" y="108" width="32" height="6" rx="3" fill="#0F172A"/>
+</svg>

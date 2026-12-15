@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <linearGradient id="cGrad" x1="30" y1="40" x2="150" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38B2EA"/>
+      <stop offset="55%" stop-color="#2979D1"/>
+      <stop offset="100%" stop-color="#7D3EC1"/>
+    </linearGradient>
+    <filter id="cShadow" x="0" y="0" width="180" height="180" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#2979D1" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <ellipse cx="90" cy="154" rx="54" ry="10" fill="#2979D1" fill-opacity="0.16"/>
+  <!-- 3D Cloud Back Layer -->
+  <path d="M54 126H132C146 126 156 115 156 102C156 90 147 80 135 78C130 61 114 49 95 49C74 49 57 65 55 86C43 88 34 98 34 110C34 119 43 126 54 126Z" fill="#1E3A8A" fill-opacity="0.2"/>
+  <g filter="url(#cShadow)">
+    <path d="M50 120H128C142 120 152 109 152 96C152 84 143 74 131 72C126 55 110 43 91 43C70 43 53 59 51 80C39 82 30 92 30 104C30 113 39 120 50 120Z" fill="url(#cGrad)"/>
+    <!-- Glossy Highlight -->
+    <circle cx="84" cy="70" r="18" fill="#FFFFFF" fill-opacity="0.22"/>
+  </g>
+  <!-- 3D Floating Server Cubes -->
+  <rect x="44" y="106" width="38" height="32" rx="10" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5"/>
+  <circle cx="63" cy="122" r="7" fill="#38B2EA"/>
+  <rect x="98" y="106" width="38" height="32" rx="10" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="1.5"/>
+  <circle cx="117" cy="122" r="7" fill="#DB519A"/>
+</svg>

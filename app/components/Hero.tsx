@@ -1,71 +1,77 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
-import { Phone, ArrowRight, Star, Factory, GraduationCap } from 'lucide-react'
+import {
+  Phone,
+  ArrowRight,
+  Star,
+  Factory,
+  Sparkles,
+  Code2,
+  Smartphone,
+  Cloud,
+  Cpu,
+  CheckCircle2,
+  Calendar,
+  ExternalLink,
+  MessageSquare,
+} from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
+
+const weeklyBars = [
+  { day: 'Mon', height: '32%', active: false },
+  { day: 'Tue', height: '48%', active: false },
+  { day: 'Wed', height: '38%', active: false },
+  { day: 'Thu', height: '65%', active: false },
+  { day: 'Fri', height: '90%', active: true },
+  { day: 'Sat', height: '58%', active: false },
+  { day: 'Sun', height: '72%', active: false },
+]
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const headRef = useRef<HTMLDivElement>(null)
-  const pillsRef = useRef<HTMLDivElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
+  const [toggleOn, setToggleOn] = useState(true)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 })
+      const tl = gsap.timeline({ delay: 0.15 })
       tl.fromTo(
         headRef.current?.querySelectorAll('.hero-item') ?? [],
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' }
       )
 
-      gsap.to(pillsRef.current?.querySelectorAll('.floating-pill') ?? [], {
-        y: '-=15',
-        duration: 2.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        stagger: 0.5,
-      })
-
-      // Animate the product preview cards
-      const cards = cardsRef.current?.querySelectorAll('.hero-product-card')
+      const cards = cardsRef.current?.querySelectorAll('.hero-bento-card')
       if (cards) {
         gsap.fromTo(
           cards,
-          { opacity: 0, y: 60, scale: 0.9 },
+          { opacity: 0, y: 36, scale: 0.96 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 1,
-            stagger: 0.2,
+            duration: 0.8,
+            stagger: 0.12,
             ease: 'power3.out',
-            delay: 1,
+            delay: 0.45,
           }
         )
-        // Subtle floating animation
-        gsap.to(cards[0], {
-          y: '-=8',
-          duration: 3,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        })
-        if (cards[1]) {
-          gsap.to(cards[1], {
-            y: '-=10',
-            duration: 3.5,
+        cards.forEach((card, idx) => {
+          gsap.to(card, {
+            y: idx % 2 === 0 ? -7 : -10,
+            duration: 3.2 + idx * 0.4,
             repeat: -1,
             yoyo: true,
             ease: 'sine.inOut',
-            delay: 0.5,
+            delay: 1.1 + idx * 0.25,
           })
-        }
+        })
       }
     }, sectionRef)
     return () => ctx.revert()
@@ -73,139 +79,282 @@ export default function Hero() {
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id)
-    if (el) gsap.to(window, { duration: 1.2, scrollTo: { y: el, offsetY: 80 }, ease: 'power3.inOut' })
+    if (el) gsap.to(window, { duration: 1.1, scrollTo: { y: el, offsetY: 80 }, ease: 'power3.inOut' })
   }
 
   return (
-    <section id="home" ref={sectionRef} className="relative pt-24 sm:pt-28 pb-20 sm:pb-24 overflow-hidden flex flex-col justify-center min-h-[75vh]">
-
-      {/* Multi-gradient background using logo colors */}
-      <div className="absolute inset-0 z-0" style={{
-        background: 'linear-gradient(135deg, #0d0d2b 0%, #1a1060 20%, #2979D1 45%, #7D3EC1 70%, #DB519A 100%)',
-      }} />
-
-      {/* Radial glow blobs for depth */}
-      <div className="absolute inset-0 z-0" style={{
-        background: 'radial-gradient(ellipse 80% 60% at 20% 30%, rgba(41,121,209,0.45) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 20%, rgba(56,178,234,0.35) 0%, transparent 55%), radial-gradient(ellipse 70% 60% at 60% 80%, rgba(125,62,193,0.4) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 90% 70%, rgba(219,81,154,0.35) 0%, transparent 55%)',
-      }} />
-
-      {/* Light noise/grain texture overlay for premium feel */}
-      <div className="absolute inset-0 z-0 opacity-[0.04]" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
-        backgroundSize: '128px',
-      }} />
-
-      {/* Bottom fade to white for smooth section transition */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 z-0" style={{
-        background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.15))',
-      }} />
-
-      {/* Subtle animated gradient blobs */}
-      <div className="absolute top-1/4 -left-20 md:-left-40 w-[400px] h-[400px] bg-[#4A66F5] rounded-full opacity-10 blur-[140px] animate-blob z-0 pointer-events-none"></div>
-      <div className="absolute top-1/4 -right-10 md:-right-20 w-[350px] h-[350px] bg-[#FFD166] rounded-full opacity-10 blur-[120px] animate-blob animation-delay-2000 z-0 pointer-events-none"></div>
-      <div className="absolute -bottom-40 right-1/4 w-[400px] h-[400px] bg-[#7D3EC1] rounded-full opacity-8 blur-[160px] animate-blob animation-delay-4000 z-0 pointer-events-none"></div>
-
-      {/* Animated grid pattern */}
+    <section
+      id="home"
+      ref={sectionRef}
+      className="relative pt-24 pb-8 sm:pb-10 overflow-hidden flex flex-col justify-center"
+      style={{
+        background:
+          'linear-gradient(180deg, #E2ECFF 0%, #EDF0FF 42%, #F6F4FF 80%, #FFFFFF 100%)',
+      }}
+    >
+      {/* Soft atmospheric radial glows tinted with Veltrio logo colors */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none opacity-[0.08]"
+        className="absolute inset-0 z-0 pointer-events-none"
         style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)
-          `,
-          backgroundSize: '60px 60px',
+          background:
+            'radial-gradient(ellipse 60% 48% at 18% 25%, rgba(56, 178, 234, 0.25) 0%, transparent 65%), radial-gradient(ellipse 55% 45% at 85% 22%, rgba(125, 62, 193, 0.2) 0%, transparent 60%), radial-gradient(ellipse 45% 40% at 75% 65%, rgba(219, 81, 154, 0.14) 0%, transparent 65%), radial-gradient(ellipse 50% 45% at 50% 55%, rgba(255, 255, 255, 0.7) 0%, transparent 70%)',
         }}
       />
 
-      {/* Floating decorative elements */}
-      <div className="absolute top-[15%] right-[8%] w-16 h-16 rounded-2xl border-2 border-white/20 rotate-12 doodle-float z-0 pointer-events-none hidden lg:block" />
-      <div className="absolute bottom-[20%] left-[5%] w-12 h-12 rounded-full border-2 border-white/20 doodle-float-med z-0 pointer-events-none hidden lg:block" />
-      <div className="absolute top-[40%] right-[3%] w-3 h-3 rounded-full bg-white opacity-40 doodle-float z-0 pointer-events-none hidden lg:block" />
-      <div className="absolute top-[25%] left-[12%] w-2 h-2 rounded-full bg-white opacity-30 doodle-float-med z-0 pointer-events-none hidden lg:block" />
+      <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
+        {/* Floating left badge (desktop) */}
+        <div className="hidden xl:flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-white shadow-[0_12px_32px_rgba(37,99,235,0.1)] absolute left-6 top-24 doodle-float-med">
+          <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#2979D1] to-[#7D3EC1] flex items-center justify-center text-white">
+            <Code2 size={14} />
+          </span>
+          <span className="text-xs font-semibold text-slate-800 pr-1">Web &amp; Mobile Apps</span>
+        </div>
 
-      <div className="max-w-6xl mx-auto px-6 w-full relative z-10">
+        {/* Floating right badge (desktop) */}
+        <div className="hidden xl:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-[0_12px_32px_rgba(37,99,235,0.1)] absolute right-6 top-20 doodle-float">
+          <span className="w-8 h-8 rounded-xl bg-[#EEF3FF] flex items-center justify-center text-[#2979D1]">
+            <Factory size={16} />
+          </span>
+          <div className="text-left pr-1">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-bold text-slate-900">MaintOrbit</span>
+              <CheckCircle2 size={12} className="text-[#2979D1]" />
+            </div>
+            <p className="text-[11px] text-slate-500 font-medium">CMMS Platform</p>
+          </div>
+        </div>
+
+        {/* Center Hero Copy */}
         <div ref={headRef} className="text-center max-w-4xl mx-auto flex flex-col items-center">
-
-          {/* Rating Badge */}
-          <div className="hero-item flex items-center gap-2 mb-4">
-            <div className="flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 shadow-sm">
-              <Star size={12} fill="#F59E0B" color="#F59E0B" />
-              <Star size={12} fill="#F59E0B" color="#F59E0B" />
-              <Star size={12} fill="#F59E0B" color="#F59E0B" />
-              <Star size={12} fill="#F59E0B" color="#F59E0B" />
-              <Star size={12} fill="#F59E0B" color="#F59E0B" />
-              <span className="text-xs font-medium text-white/80 ml-1">
-                4.8 Rating from delighted clients
+          {/* Top White Pill Badge */}
+          <div className="hero-item mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-white shadow-[0_4px_20px_rgba(37,99,235,0.08)]">
+              <Sparkles size={14} className="text-[#2979D1]" />
+              <span className="text-xs font-semibold text-slate-700 tracking-tight">
+                Digital Product &amp; Software Engineering Agency
               </span>
             </div>
           </div>
 
-          {/* Headline */}
-          <h1 className="hero-item font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-white tracking-tight mb-4">
-            <span className="text-white">Creating Powerful Digital</span>
+          {/* Headline with interactive toggle switch inside "Growth" */}
+          <h1 className="hero-item font-display font-bold text-5xl sm:text-6xl md:text-7xl leading-[1.06] text-[#0B0F19] tracking-tight mb-3">
+            <span className="inline-flex items-center justify-center">
+              <span>Gr</span>
+              <button
+                type="button"
+                onClick={() => setToggleOn((v) => !v)}
+                aria-label="Toggle growth switch"
+                className={`relative inline-flex items-center mx-1.5 sm:mx-2.5 w-20 sm:w-28 md:w-32 h-10 sm:h-14 md:h-16 rounded-full p-1.5 transition-all duration-300 cursor-pointer shadow-inner align-middle ${
+                  toggleOn
+                    ? 'bg-gradient-to-r from-[#38B2EA] via-[#7D3EC1] to-[#DB519A]'
+                    : 'bg-slate-200'
+                }`}
+              >
+                <span
+                  className={`w-7 h-7 sm:w-11 sm:h-11 md:w-13 md:h-13 rounded-full bg-white shadow-md transition-transform duration-300 ${
+                    toggleOn ? 'translate-x-0' : 'translate-x-10 sm:translate-x-14 md:translate-x-16'
+                  }`}
+                />
+              </button>
+              <span>wth</span>
+            </span>
             <br />
-            <span className="text-white/90">Experiences That Drive </span>
-            <span className="relative inline-block" style={{ background: 'linear-gradient(90deg, #38B2EA, #DB519A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Success
+            <span className="text-4xl md:text-5xl font-bold text-[#0F172A] tracking-tight mt-1.5 inline-block">
+              of your Business
             </span>
           </h1>
 
-          <p className="hero-item text-white/70 text-sm md:text-base leading-relaxed mb-7 max-w-xl px-4">
-            We&apos;re a digital-first startup agency turning ideas into exceptional digital experiences—focused on web, mobile, and AI.
+          {/* Subtitle */}
+          <p className="hero-item text-slate-600 text-base md:text-lg leading-relaxed mb-6 max-w-2xl px-4">
+            We&apos;re a digital-first agency turning bold ideas into scalable web, mobile, AI, and cloud products — creators of MaintOrbit CMMS.
           </p>
 
-          {/* CTAs */}
-          <div className="hero-item flex flex-col sm:flex-row items-center justify-center gap-3 mb-2 w-full sm:w-auto z-10">
+          {/* Dual Pill CTAs */}
+          <div className="hero-item flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8 w-full sm:w-auto">
             <button
               onClick={() => scrollTo('contact')}
-              className="px-7 py-3 bg-gradient-to-r from-[#2979D1] to-[#1f5bb0] text-white rounded-full text-base font-bold hover:shadow-xl hover:shadow-[#2979D1]/30 hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 w-full sm:w-auto justify-center"
+              className="px-7 py-3 bg-white text-[#0F172A] border border-slate-200/80 rounded-full text-sm font-semibold shadow-[0_8px_24px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_28px_rgba(37,99,235,0.12)] hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2 w-full sm:w-auto justify-center cursor-pointer"
             >
-              <Phone size={16} />
+              <Phone size={15} className="text-[#2979D1]" />
               Book a Free Call
             </button>
-            <button
-              onClick={() => scrollTo('products')}
-              className="px-7 py-3 bg-white/15 backdrop-blur-sm border-2 border-white/30 text-white rounded-full text-sm font-semibold hover:bg-white/25 hover:border-white/50 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 w-full sm:w-auto justify-center"
+            <a
+              href="https://maintorbit.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3 bg-gradient-to-r from-[#2979D1] via-[#7D3EC1] to-[#DB519A] text-white rounded-full text-sm font-semibold shadow-[0_10px_28px_rgba(125,62,193,0.3)] hover:shadow-[0_14px_32px_rgba(219,81,154,0.38)] hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2 w-full sm:w-auto justify-center cursor-pointer"
             >
-              Our Products
-              <ArrowRight size={16} />
-            </button>
+              Explore MaintOrbit
+              <ArrowRight size={15} />
+            </a>
           </div>
         </div>
 
-        {/* Product Preview Cards */}
-        <div ref={cardsRef} className="flex flex-col sm:flex-row items-center justify-center gap-5 mt-2">
-          {/* MaintOrbit Mini Card */}
-          <a
-            href="https://maintorbit.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero-product-card group flex items-center gap-4 px-6 py-4 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg shadow-blue-500/10 hover:shadow-xl hover:bg-white/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer w-full sm:w-auto"
-          >
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2979D1] to-[#38B2EA] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-              <Factory size={22} className="text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-white text-[15px]">MaintOrbit</span>
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+        {/* Bottom 3-Card Bento Showcase Row (full max-w-7xl width) */}
+        <div
+          ref={cardsRef}
+          className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch w-full"
+        >
+          {/* Left Bento Card: Delivery & Rating */}
+          <div className="hero-bento-card md:col-span-4 w-full flex flex-col justify-between gap-3">
+            <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-4 sm:p-5 border border-white shadow-[0_20px_50px_-15px_rgba(37,99,235,0.1)] flex-1 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-4 bg-[#F5F8FF] rounded-2xl p-3.5 mb-3">
+                <div className="flex items-end gap-1.5 h-12">
+                  <div className="w-2 h-8 rounded-full bg-gradient-to-t from-[#E0E7FF] to-[#818CF8]" />
+                  <div className="w-2 h-10 rounded-full bg-gradient-to-t from-[#E0E7FF] to-[#6366F1]" />
+                  <div className="w-2 h-7 rounded-full bg-gradient-to-t from-[#E0E7FF] to-[#818CF8]" />
+                  <div className="w-2 h-12 rounded-full bg-gradient-to-t from-[#DBEAFE] to-[#2979D1]" />
+                </div>
+                <div className="text-right">
+                  <p className="text-xs font-medium text-slate-500">Client Impact</p>
+                  <p className="text-3xl font-bold text-[#0F172A] font-display">
+                    {toggleOn ? '64%' : '48%'}
+                  </p>
+                </div>
               </div>
-              <p className="text-xs text-white/60 font-medium">Factory Maintenance Platform</p>
-            </div>
-            <ArrowRight size={16} className="text-white/40 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 ml-2" />
-          </a>
 
-          {/* EduTech Mini Card */}
-          <div className="hero-product-card group flex items-center gap-4 px-6 py-4 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg shadow-purple-500/10 hover:bg-white/20 hover:-translate-y-1 transition-all duration-300 cursor-default w-full sm:w-auto">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7D3EC1] to-[#DB519A] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-              <GraduationCap size={22} className="text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-white text-[15px]">EduTech App</span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Soon</span>
+              <p className="text-xs font-semibold text-slate-500 mb-2">Core Capabilities</p>
+              <div className="flex items-center justify-between gap-2">
+                {[
+                  { icon: Code2, label: 'Web' },
+                  { icon: Smartphone, label: 'Mobile' },
+                  { icon: Cloud, label: 'Cloud' },
+                  { icon: Cpu, label: 'AI/ML' },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    title={item.label}
+                    className="w-9 h-9 rounded-full bg-[#F5F8FF] border border-slate-100 flex items-center justify-center text-slate-700 hover:text-[#2979D1] hover:border-blue-200 transition-colors"
+                  >
+                    <item.icon size={15} />
+                  </div>
+                ))}
               </div>
-              <p className="text-xs text-white/60 font-medium">Tutor, Student & Admin Dashboard</p>
+            </div>
+
+            {/* Client Rating Strip */}
+            <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-md border border-white shadow-[0_12px_32px_rgba(37,99,235,0.06)]">
+              <div className="flex items-center gap-0.5 text-amber-400">
+                <Star size={13} fill="#F59E0B" color="#F59E0B" />
+                <Star size={13} fill="#F59E0B" color="#F59E0B" />
+                <Star size={13} fill="#F59E0B" color="#F59E0B" />
+                <Star size={13} fill="#F59E0B" color="#F59E0B" />
+                <Star size={13} fill="#F59E0B" color="#F59E0B" />
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <p className="text-sm font-bold text-[#0F172A] leading-none">4.8 Rating</p>
+                <p className="text-xs text-slate-500">· Delighted Clients</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Center Bento Card: MaintOrbit Flagship Showcase */}
+          <div className="hero-bento-card md:col-span-4 w-full bg-white/90 backdrop-blur-xl rounded-3xl p-4 sm:p-5 border border-white shadow-[0_20px_50px_-15px_rgba(37,99,235,0.12)] flex flex-col justify-between relative overflow-hidden">
+            <div className="flex items-center justify-between mb-3">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF3FF] text-[#2979D1] text-[11px] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Live Platform
+              </span>
+              <a
+                href="https://maintorbit.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-semibold text-slate-500 hover:text-[#2979D1] inline-flex items-center gap-1 transition-colors"
+              >
+                maintorbit.com
+                <ExternalLink size={11} />
+              </a>
+            </div>
+
+            <div className="rounded-2xl bg-gradient-to-br from-[#EEF3FF] via-[#E0E7FF]/70 to-[#F8FAFF] p-4 border border-blue-100/80 flex-1 flex flex-col justify-between">
+              <div>
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2979D1] to-[#38B2EA] flex items-center justify-center text-white shadow-md shadow-blue-500/25 mb-2.5">
+                  <Factory size={18} />
+                </div>
+                <h3 className="text-xl font-bold text-[#0F172A] font-display">MaintOrbit</h3>
+                <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                  Complete Factory Maintenance &amp; CMMS Operations — assets, work orders, and preventive schedules.
+                </p>
+              </div>
+
+              <div className="flex items-center justify-center gap-2.5 mt-3.5">
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollTo('contact')
+                  }}
+                  aria-label="Book a call"
+                  className="w-9 h-9 rounded-full bg-white text-slate-700 hover:text-[#2979D1] shadow-sm flex items-center justify-center transition-colors"
+                >
+                  <Phone size={14} />
+                </a>
+                <a
+                  href="https://maintorbit.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-full bg-gradient-to-r from-[#2979D1] to-[#7D3EC1] text-white text-xs font-semibold shadow-md shadow-purple-500/25 transition-all hover:opacity-95 inline-flex items-center gap-1.5"
+                >
+                  Launch App
+                  <ArrowRight size={12} />
+                </a>
+                <a
+                  href="https://wa.me/919342226934?text=Hi%20Veltrio%2C%20I%27d%20like%20to%20know%20more%20about%20MaintOrbit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Message on WhatsApp"
+                  className="w-9 h-9 rounded-full bg-white text-slate-700 hover:text-[#2979D1] shadow-sm flex items-center justify-center transition-colors"
+                >
+                  <MessageSquare size={14} />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Bento Card: Velocity / Sprint Bar Chart */}
+          <div className="hero-bento-card md:col-span-4 w-full flex flex-col justify-between gap-2.5">
+            <p className="text-xs text-slate-500 text-center px-2 leading-snug">
+              Scale your digital operations with modern engineering and clean design.
+            </p>
+            <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-4 sm:p-5 border border-white shadow-[0_20px_50px_-15px_rgba(37,99,235,0.1)] flex-1 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs font-semibold text-slate-600">Velocity</span>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                    <Calendar size={12} />
+                    Last 7 days
+                  </span>
+                </div>
+                <div className="flex items-baseline gap-2 mb-2">
+                  <span className="text-3xl font-bold text-[#0F172A] font-display">24.9</span>
+                  <span className="text-xs text-slate-500 leading-tight">
+                    Sprints Delivered
+                  </span>
+                </div>
+              </div>
+
+              <div className="relative pt-4">
+                <div className="grid grid-cols-7 gap-2 items-end h-16">
+                  {weeklyBars.map((bar) => (
+                    <div key={bar.day} className="flex flex-col items-center h-full justify-end gap-1.5 relative">
+                      {bar.active && (
+                        <span className="absolute -top-5 px-2 py-0.5 rounded-md bg-[#0F172A] text-white text-[9px] font-semibold whitespace-nowrap shadow-sm">
+                          Peak
+                        </span>
+                      )}
+                      <div
+                        className={`w-full rounded-t-lg transition-all duration-300 ${
+                          bar.active
+                            ? 'bg-gradient-to-t from-[#2979D1] via-[#7D3EC1] to-[#DB519A]'
+                            : 'bg-[#E0E7FF] hover:bg-[#C7D2FE]'
+                        }`}
+                        style={{ height: bar.height }}
+                      />
+                      <span className="text-[10px] font-medium text-slate-500">{bar.day}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

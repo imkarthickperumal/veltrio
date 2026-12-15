@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <linearGradient id="uGrad" x1="25" y1="25" x2="155" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38B2EA"/>
+      <stop offset="50%" stop-color="#7D3EC1"/>
+      <stop offset="100%" stop-color="#DB519A"/>
+    </linearGradient>
+    <filter id="uShadow" x="0" y="0" width="180" height="180" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#7D3EC1" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <ellipse cx="90" cy="156" rx="50" ry="9" fill="#7D3EC1" fill-opacity="0.16"/>
+  <!-- 3D Layered Artboard -->
+  <rect x="38" y="44" width="112" height="96" rx="22" fill="#4C1D95" fill-opacity="0.2"/>
+  <g filter="url(#uShadow)">
+    <rect x="30" y="34" width="112" height="96" rx="22" fill="url(#uGrad)"/>
+    <rect x="42" y="46" width="88" height="72" rx="14" fill="#FFFFFF" fill-opacity="0.92"/>
+  </g>
+  <!-- 3D Color Swatch Spheres -->
+  <circle cx="68" cy="72" r="12" fill="#38B2EA"/>
+  <circle cx="104" cy="72" r="12" fill="#7D3EC1"/>
+  <circle cx="68" cy="100" r="12" fill="#DB519A"/>
+  <rect x="92" y="92" width="26" height="16" rx="8" fill="#2979D1"/>
+  <!-- Floating Pen Nib / Cursor Badge -->
+  <circle cx="136" cy="116" r="16" fill="#0F172A" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="136" cy="116" r="5" fill="#38B2EA"/>
+</svg>
